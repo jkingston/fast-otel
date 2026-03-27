@@ -1,0 +1,20 @@
+# C++20
+build --cxxopt=-std=c++20
+build --host_cxxopt=-std=c++20
+
+# Optimization for benchmarks
+build:opt --compilation_mode=opt
+build:opt --copt=-O3
+build:opt --copt=-march=native
+build:opt --copt=-DNDEBUG
+build:opt --copt=-flto
+build:opt --linkopt=-flto
+
+# Sanitizers
+build:tsan --copt=-fsanitize=thread
+build:tsan --linkopt=-fsanitize=thread
+build:asan --copt=-fsanitize=address
+build:asan --linkopt=-fsanitize=address
+
+# Warnings applied per-target in BUILD files, not globally,
+# to avoid breaking external dependencies.

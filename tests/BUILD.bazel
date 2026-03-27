@@ -1,0 +1,46 @@
+_STRICT_WARNINGS = [
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+]
+
+cc_test(
+    name = "test_freelist",
+    srcs = ["test_freelist.cpp"],
+    copts = _STRICT_WARNINGS,
+    deps = [
+        "//:fast_otel",
+        "@googletest//:gtest_main",
+    ],
+)
+
+cc_test(
+    name = "test_span_pool",
+    srcs = ["test_span_pool.cpp"],
+    copts = _STRICT_WARNINGS,
+    deps = [
+        "//:fast_otel",
+        "@googletest//:gtest_main",
+    ],
+)
+
+cc_test(
+    name = "test_ring_buffer",
+    srcs = ["test_ring_buffer.cpp"],
+    copts = _STRICT_WARNINGS,
+    deps = [
+        "//:fast_otel",
+        "@googletest//:gtest_main",
+    ],
+)
+
+cc_test(
+    name = "test_span_lifecycle",
+    srcs = ["test_span_lifecycle.cpp"],
+    copts = _STRICT_WARNINGS,
+    deps = [
+        "//:fast_otel",
+        "@googletest//:gtest_main",
+    ],
+)

@@ -1,0 +1,69 @@
+_STRICT_WARNINGS = [
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+]
+
+cc_binary(
+    name = "bench_span_lifecycle",
+    srcs = ["bench_span_lifecycle.cpp"],
+    copts = _STRICT_WARNINGS,
+    deps = [
+        "//:fast_otel",
+        "@google_benchmark//:benchmark_main",
+    ],
+)
+
+cc_binary(
+    name = "bench_throughput",
+    srcs = ["bench_throughput.cpp"],
+    copts = _STRICT_WARNINGS,
+    deps = [
+        "//:fast_otel",
+        "@google_benchmark//:benchmark_main",
+    ],
+)
+
+cc_binary(
+    name = "bench_ring_buffer",
+    srcs = ["bench_ring_buffer.cpp"],
+    copts = _STRICT_WARNINGS,
+    deps = [
+        "//:fast_otel",
+        "@google_benchmark//:benchmark_main",
+    ],
+)
+
+cc_binary(
+    name = "bench_timestamp",
+    srcs = ["bench_timestamp.cpp"],
+    copts = _STRICT_WARNINGS,
+    deps = [
+        "//:fast_otel",
+        "@google_benchmark//:benchmark_main",
+    ],
+)
+
+cc_binary(
+    name = "bench_breakdown",
+    srcs = ["bench_breakdown.cpp"],
+    copts = _STRICT_WARNINGS,
+    deps = [
+        "//:fast_otel",
+        "@google_benchmark//:benchmark_main",
+    ],
+)
+
+cc_binary(
+    name = "bench_otel_comparison",
+    srcs = ["bench_otel_comparison.cpp"],
+    copts = _STRICT_WARNINGS,
+    deps = [
+        "//:fast_otel",
+        "@hdrhistogram_c",
+        "@opentelemetry-cpp//api",
+        "@opentelemetry-cpp//exporters/memory:in_memory_span_exporter",
+        "@opentelemetry-cpp//sdk/src/trace",
+    ],
+)

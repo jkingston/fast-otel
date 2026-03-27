@@ -1,0 +1,12 @@
+# Bazel
+bazel-*
+MODULE.bazel.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+compile_commands.json
+
+# OS
+.DS_Store

@@ -1,0 +1,18 @@
+module(
+    name = "fast_otel",
+    version = "0.1.0",
+)
+
+bazel_dep(name = "googletest", version = "1.15.2")
+bazel_dep(name = "google_benchmark", version = "1.9.1")
+
+# Official OpenTelemetry C++ SDK — for comparison benchmarks
+bazel_dep(name = "opentelemetry-cpp", version = "1.24.0.bcr.1")
+
+# HdrHistogram for proper latency distribution measurement
+bazel_dep(name = "hdrhistogram_c", version = "0.11.2")
+
+# OTLP protobuf definitions + gRPC for the real exporter
+bazel_dep(name = "opentelemetry-proto", version = "1.8.0")
+bazel_dep(name = "grpc", version = "1.66.0.bcr.2")
+bazel_dep(name = "protobuf", version = "29.0")

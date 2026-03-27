@@ -1,0 +1,20 @@
+_STRICT_WARNINGS = [
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+]
+
+cc_binary(
+    name = "basic_usage",
+    srcs = ["basic_usage.cpp"],
+    copts = _STRICT_WARNINGS,
+    deps = ["//:fast_otel"],
+)
+
+cc_binary(
+    name = "simulated_hot_loop",
+    srcs = ["simulated_hot_loop.cpp"],
+    copts = _STRICT_WARNINGS,
+    deps = ["//:fast_otel"],
+)

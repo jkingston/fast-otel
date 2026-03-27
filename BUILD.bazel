@@ -1,0 +1,38 @@
+package(default_visibility = ["//visibility:public"])
+
+_STRICT_WARNINGS = [
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+]
+
+# Core hot-path library (zero allocation, lock-free)
+cc_library(
+    name = "fast_otel",
+    srcs = [
+        "src/platform/timestamp.cpp",
+    ],
+    hdrs = glob(["include/fast_otel/**/*.h"]),
+    copts = _STRICT_WARNINGS,
+    includes = ["include"],
+)
+
+# OTLP protobuf exporter (off hot path — links protobuf + gRPC)
+cc_library(
+    name = "fast_otel_otlp",
+    srcs = [
+        "src/export/otlp_grpc_exporter.cpp",
+    ],
+    hdrs = [
+        "include/fast_otel/export/otlp_grpc_exporter.h",
+    ],
+    copts = _STRICT_WARNINGS + ["-Wno-unused-parameter"],
+    includes = ["include"],
+    deps = [
+        ":fast_otel",
+        "@grpc//:grpc++",
+        "@opentelemetry-proto//:trace_service_grpc_cc",
+        "@opentelemetry-proto//:trace_service_proto_cc",
+    ],
+)
